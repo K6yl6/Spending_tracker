@@ -33,8 +33,32 @@ def view_summary():
     plt.ylabel("Amount")
     plt.show()
 
+def list_expenses():
+    if not os.path.exists(FILE_NAME):
+        print("No data found.")
+        return
+
+    df = pd.read_csv(FILE_NAME)
+    filt = input("Enter category to filter (leave blank for all): ").strip()
+    if filt:
+        filtered = df[df['Category'].str.lower() == filt.lower()]
+    else:
+        filtered = df
+
+    if filtered.empty:
+        print("No matching expenses.")
+    else:
+        print("\n--- Expenses ---")
+        print(filtered.to_string(index=False))
+    print()
+
 while True:
-    choice = input("1. Add Expense\n2. View Summary\n3. Exit\nChoose: ")
-    if choice == '1': add_expense()
-    elif choice == '2': view_summary()
-    else: break
+    choice = input("1. Add Expense\n2. View Summary\n3. List Expenses\n4. Exit\nChoose: ")
+    if choice == '1':
+        add_expense()
+    elif choice == '2':
+        view_summary()
+    elif choice == '3':
+        list_expenses()
+    else:
+        break
